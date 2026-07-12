@@ -11,7 +11,7 @@ async function handler(req: NextRequest) {
   try { return jsonOk(await getAddress(chain, address)); }
   catch (e: any) { return jsonError("address failed: " + (e?.message || "unknown"), 502); }
 }
-export const POST = makePaidPost("address", handler, {
+export const { GET, POST } = makePaidPost("address", handler, {
   description: "Check whether a wallet/address is flagged as malicious (phishing, theft, blackmail, sanctioned, mixer, money laundering, honeypot-related) via GoPlus. Returns SAFE/SUSPICIOUS/DANGER. Body: { address, chain }.",
   input: { address: "0x0000000000000000000000000000000000000000", chain: "eth" },
   inputSchema: { properties: { address: { type: "string", description: "Wallet or contract address (0x...)." }, chain: { type: "string", description: "eth, bnb, base, arbitrum, polygon, avax, optimism." } }, required: ["address"] },

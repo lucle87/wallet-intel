@@ -11,7 +11,7 @@ async function handler(req: NextRequest) {
   try { return jsonOk(await getContract(chain, address)); }
   catch (e: any) { return jsonError("contract failed: " + (e?.message || "unknown"), 502); }
 }
-export const POST = makePaidPost("contract", handler, {
+export const { GET, POST } = makePaidPost("contract", handler, {
   description: "Scan a contract for risky privileges and malicious behavior (approval abuse, privilege withdraw, blacklist, self-destruct, doubt/trust list, open-source) via GoPlus. Returns SAFE/CAUTION/DANGER. Body: { address, chain }.",
   input: { address: "0x0000000000000000000000000000000000000000", chain: "eth" },
   inputSchema: { properties: { address: { type: "string", description: "Wallet or contract address (0x...)." }, chain: { type: "string", description: "eth, bnb, base, arbitrum, polygon, avax, optimism." } }, required: ["address"] },
